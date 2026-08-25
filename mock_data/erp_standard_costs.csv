@@ -1,0 +1,9 @@
+item_id,sku,item_description,category,standard_cost_usd,erp_expected_qty
+1001,SKU-IND-01,Heavy Duty Industrial Bearing,Mechanical,45.00,150
+1002,SKU-IND-02,Hydraulic Control Valve,Hydraulics,120.00,80
+1003,SKU-ELEC-01,Programmable Logic Controller,Electronics,310.00,45
+1004,SKU-ELEC-02,Optocoupler Signal Board,Electronics,18.50,200
+1005,SKU-RAW-01,Stainless Steel Tubing 1m,Raw Materials,28.00,500
+1006,SKU-RAW-02,High-Temp Gasket Seal,Raw Materials,6.20,1000
+1007,SKU-PACK-01,Heavy Duty Shipping Crate,Packaging,12.50,300
+1008,SKU-PUMP-01,Submersible Transfer Pump,Hydraulics,240.00,30

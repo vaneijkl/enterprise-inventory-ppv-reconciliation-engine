@@ -1,0 +1,9 @@
+invoice_id,po_number,sku,invoiced_qty,invoiced_unit_price_usd,vendor_name,invoice_date
+INV-9901,PO-2026-001,SKU-IND-01,150,45.00,Apex Industrial Supply,2026-08-03
+INV-9902,PO-2026-002,SKU-IND-02,80,138.50,Fluid Tech Components,2026-08-04
+INV-9903,PO-2026-003,SKU-ELEC-01,45,310.00,Micro Circuits Ltd,2026-08-05
+INV-9904,PO-2026-004,SKU-ELEC-02,200,18.50,Electro Components Inc,2026-08-06
+INV-9905,PO-2026-005,SKU-RAW-01,500,28.00,Metals & Tubing Co,2026-08-07
+INV-9906,PO-2026-006,SKU-RAW-02,1000,5.90,Polymer Seals Corp,2026-08-08
+INV-9907,PO-2026-007,SKU-PACK-01,300,12.50,Global Packaging Inc,2026-08-09
+INV-9908,PO-2026-008,SKU-PUMP-01,30,240.00,Fluid Tech Components,2026-08-10
