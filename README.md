@@ -5,6 +5,12 @@
 ## Executive Summary
 This project delivers a cross-system data reconciliation engine and operational audit dashboard designed to resolve inventory count discrepancies and cost variances across disparate enterprise software systems. By uniting ERP ledger master data, physical Warehouse Management System (WMS) receiving logs, and Accounts Payable (AP) supplier invoices, this model automatically surfaces 3-way match failures, physical shrinkage, and Purchase Price Variances (PPV).
 
+## Project Files & Documentation
+* 📄 **[View Reconciliation Dashboard (PDF)](dashboard_preview.pdf)** — High-resolution static report preview.
+* 📊 **[Download Power BI Dashboard (.pbix)](enterprise_reconciliation_dashboard.pbix)** — Interactive data model and DAX exception rules.
+* 🗄️ **[SQL Reconciliation Engine Script (.sql)](reconciliation_engine_view.sql)** — PostgreSQL view and `FULL OUTER JOIN` logic.
+* 📁 **[Mock Data Directory](Mock_data/)** — Raw ERP, WMS, and AP source CSVs.
+
 ## Core Operational Problem
 Enterprise organizations frequently operate with siloed software systems:
 - **ERP System:** Maintains expected purchase order quantities and baseline standard costs.
@@ -76,16 +82,11 @@ graph TD
     G -- Unit Price > Std Cost --> I[Flag Unfavorable PPV Exception]
     G -- Zero WMS Receipt Count --> J[Hold Invoice & Escalate to Procurement]
 ```
-### Standard Operating Procedure (SOP-FIN-042: Exception Resolution)
+### Standard Operating Procedure (SOP-FIN-042: Exception Resolution Protocol)
 
-    CRITICAL Exception (Zero WMS Receipt):
-
-        Action: Accounts Payable immediately places an automated hold on the invoice line item. Receiving Lead is notified to check the physical receiving dock logs and verify whether stock was delivered without being scanned into the WMS.
-
-    WARNING Exception (Physical Shrinkage):
-
-        Action: Warehouse supervisor conducts a physical recount within 24 hours. If unlocated, an inventory adjustment write-off is logged against shrinkage cost centers.
-
-    WARNING Exception (Unfavorable PPV):
-
-        Action: Procurement agent reviews supplier contract terms. If price increase was unauthorized, vendor is requested to issue a revised credit memo.
+| Exception Status | Primary Risk | Responsible Party | Immediate Action Protocol |
+| :--- | :--- | :--- | :--- |
+| **`CRITICAL`** <br>*(Zero WMS Receipt)* | Financial Leakage / Overpayment | Accounts Payable & Receiving Lead | Accounts Payable immediately places an automated hold on the invoice. Receiving Lead must audit physical dock receiving logs within 12 hours to verify if stock arrived without being scanned. |
+| **`WARNING`** <br>*(Physical Shrinkage)* | Inventory Distortion | Warehouse Supervisor | Conduct a physical cycle count within 24 hours. If stock is unlocated, log an inventory adjustment write-off against shrinkage cost centers. |
+| **`WARNING`** <br>*(Unfavorable PPV)* | Margin Erosion | Procurement Agent | Review supplier master contract terms. If the price increase was unauthorized, issue a formal vendor dispute and request a revised credit memo. |
+| **`NOTICE`** <br>*(Favorable PPV)* | Cost Savings / Audit Check | Purchasing Analyst | Verify if price drop is due to temporary promotional tiering or permanent standard cost updates. |
