@@ -5,6 +5,14 @@
 ## Executive Summary
 This project delivers a cross-system data reconciliation engine and operational audit dashboard designed to resolve inventory count discrepancies and cost variances across disparate enterprise software systems. By uniting ERP ledger master data, physical Warehouse Management System (WMS) receiving logs, and Accounts Payable (AP) supplier invoices, this model automatically surfaces 3-way match failures, physical shrinkage, and Purchase Price Variances (PPV).
 
+##Problem
+
+Enterprise manufacturing and supply chain environments struggled to track financial exposure caused by purchase price variances (PPV), inventory count mismatches, and unbilled freight SLA penalties. Disjointed data across ERP, WMS, and finance systems made 3-way matching slow and prone to undetected margin leaks across high-volume suppliers.
+
+##Impact
+
+Engineered an automated 3-way matching logic pipeline capable of processing multi-line purchase order mismatches. Successfully proved automated detection of price variances and unlinked freight credits, eliminating manual spreadsheet audit steps in simulated production scenarios.
+
 ## Project Files & Documentation
 * 📄 **[View Reconciliation Dashboard (PDF)](dashboard_preview.pdf)** — High-resolution static report preview.
 * 📊 **[Download Power BI Dashboard (.pbix)](enterprise_reconciliation_dashboard.pbix)** — Interactive data model and DAX exception rules.
